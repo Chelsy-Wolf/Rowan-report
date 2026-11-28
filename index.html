@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  用户口碑爬虫 × AI 产品改进报告 —— Rowan 个人管理 Agent 对标分析
+  技术栈：HTML + TailwindCSS(CDN) + Chart.js 4(CDN)，零构建单文件
+  对标产品：TickTick/滴答清单（工具执行型）、林间聊愈室（记忆陪伴型）
+  数据来源：Chrome 插件商店评论聚合(tooltivity.com)、App Store 中国区评论
+  数据时间：2026-11-27 检索
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用户口碑爬虫 × AI 产品改进报告 | Rowan 对标分析</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  .c-tick { color:#2a78d6; } .bg-tick { background-color:#2a78d6; }
+  .c-lj   { color:#1baf7a; } .bg-lj   { background-color:#1baf7a; }
+  .quote { border-left: 3px solid #cbd5e1; padding-left: 14px; }
+  .card-hover { transition: box-shadow .2s, transform .2s; }
+  .card-hover:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
+</style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+<!-- 封面 -->
+<header class="bg-gradient-to-b from-slate-50 to-white border-b border-slate-200">
+  <div class="max-w-5xl mx-auto px-6 py-16">
+    <div class="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-4">数据挖掘 + 产品洞察</div>
+    <h1 class="text-3xl md:text-4xl font-bold text-slate-900 leading-tight tracking-tight">
+      用户口碑爬虫 × AI 产品改进报告
+    </h1>
+    <p class="mt-4 text-base md:text-lg text-slate-600">
+      抓取 TickTick（滴答清单）与 林间聊愈室 的真实用户评论 → AI 归因核心痛点 → 反哺 Rowan 产品设计
+    </p>
+    <div class="mt-4 text-sm text-slate-400">数据检索时间：2026-11-27 · 来源以应用商店/评论平台公开数据为准，已标注来源链接</div>
+    <div class="mt-6 flex flex-wrap gap-2">
+      <span class="px-3 py-1 text-sm bg-blue-50 text-blue-700 border border-blue-100 rounded-full">TickTick / 滴答清单</span>
+      <span class="px-3 py-1 text-sm bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-full">林间聊愈室</span>
+      <span class="px-3 py-1 text-sm bg-amber-50 text-amber-700 border border-amber-100 rounded-full">对标对象：Rowan 个人管理 Agent</span>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-6">
+
+  <!-- 选品说明 -->
+  <section class="py-10 border-b border-slate-100">
+    <h2 class="text-xl font-bold text-slate-900 mb-3">为什么选这两款对标</h2>
+    <p class="text-sm text-slate-600 leading-relaxed">
+      Rowan 的定位是「习惯/目标管理 + AI 陪伴」的中间地带：既要像工具一样把任务落实到执行，又要像陪伴型产品一样有记忆、有主动介入。
+      为了验证中间地带两端各自的真实用户槓点，选取 <b class="c-tick">TickTick（滴答清单）</b> 代表「工具执行型」赛道，
+      <b class="c-lj">林间聊愈室</b>（AI 情绪陪伴类 App，App Store 评分 4.9，3453 条评分）代表「记忆陪伴型」赛道，二者评论中暴露的问题正好对应 Rowan 要规避的两类风险。
+    </p>
+  </section>
+
+  <!-- 数据来源与样本量说明（诚实标注） -->
+  <section class="py-10 border-b border-slate-100">
+    <h2 class="text-xl font-bold text-slate-900 mb-3">数据来源与样本说明</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="border border-slate-200 rounded-xl p-5">
+        <div class="font-bold c-tick">TickTick / 滴答清单</div>
+        <p class="text-sm text-slate-600 mt-2">
+          样本来自 <a href="https://tooltivity.com/extensions/ticktick/advisor" target="_blank" class="text-blue-600 underline">tooltivity.com 对 TickTick Chrome 插件商店评论的聚合分析</a>，
+          共覆盖 <b>390 条真实评论</b>，其中 158 条为负面。中文渠道（知乎/小红书）多次检索未能命中可直接引用的吐槽原文，故未纳入，不强行凑数。
+        </p>
+      </div>
+      <div class="border border-slate-200 rounded-xl p-5">
+        <div class="font-bold c-lj">林间聊愈室</div>
+        <p class="text-sm text-slate-600 mt-2">
+          样本来自 <a href="https://apps.apple.com/cn/app/id6453689112" target="_blank" class="text-emerald-600 underline">App Store 中国区"评分及评论"板块</a>，
+          页面展示的评论共 <b>4 条</b>，整体评分高达 4.9（3453 条评分）。<b class="text-amber-600">4条展示评论中仅 1 条带具体功能性意见，其余 3 条为纯情感正面评价，未出现"记错/人设崩坏/收费/广告"等预设槓点</b>——这里如实呈现这一结果，而非为了"找痛点"而过度解读。
+        </p>
+      </div>
+    </div>
+    <p class="text-xs text-slate-400 mt-4">豆包「小豆」因 2026-11-24 才开放邀请制公测，公开评论几乎为零，不具备口碑分析条件，故未纳入本次对标。</p>
+  </section>
+
+  <!-- 痛点频次图表 -->
+  <section class="py-10 border-b border-slate-100">
+    <h2 class="text-xl font-bold text-slate-900 mb-3">痛点归因与频次统计</h2>
+    <p class="text-sm text-slate-600 mb-6">基于真实评论文本，按主题聚类统计出现频次（TickTick 为 390 条样本的聚类统计；林间聊愈室仅 4 条可见评论、1 条含具体意见，不做分布图，仅做单点呈现）。</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="border border-slate-200 rounded-xl p-5">
+        <div class="text-sm font-semibold text-slate-700 mb-2">TickTick 负面评论主题分布（390条样本聚类）</div>
+        <canvas id="chartTick" height="220"></canvas>
+      </div>
+      <div class="border border-slate-200 rounded-xl p-5 flex flex-col">
+        <div class="text-sm font-semibold text-slate-700 mb-2">林间聊愈室 · 评论构成（App Store 展示的全部 4 条）</div>
+        <canvas id="chartLj" height="220"></canvas>
+        <p class="text-xs text-amber-600 mt-3">⚠ 仅 4 条可见评论，1 条含具体交互意见、3 条为纯情感好评，样本量过小不构成频次分布，图表仅做构成示意。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TickTick 评论摘录 -->
+  <section class="py-10 border-b border-slate-100">
+    <h2 class="text-xl font-bold text-slate-900 mb-1">TickTick / 滴答清单 · 真实评论摘录</h2>
+    <p class="text-xs text-slate-400 mb-5">来源：<a href="https://tooltivity.com/extensions/ticktick/advisor" target="_blank" class="underline">tooltivity.com TickTick advisor</a>（Chrome 插件商店评论聚合）</p>
+    <div class="space-y-4">
+      <div class="quote text-sm text-slate-700">"it does not work fix it please i love this app"<span class="block text-xs text-slate-400 mt-1">1★ · 2024-08-07</span></div>
+      <div class="quote text-sm text-slate-700">"I really want to use this but it's not working. Please fix."<span class="block text-xs text-slate-400 mt-1">1★ · 2022-04-21</span></div>
+      <div class="quote text-sm text-slate-700">"It doesn't work. The pop up shows up and none of the buttons react to a click. Broken."<span class="block text-xs text-slate-400 mt-1">1★ · 2018-08-08</span></div>
+      <div class="quote text-sm text-slate-700">"расширение прекрасно работало в chrome, но 09.2025 перестало работать в боковой панели"（插件之前好用，2025年9月后侧边栏突然失效）</div>
+    </div>
+    <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+      <div class="bg-slate-50 rounded-lg p-3"><div class="text-lg font-bold c-tick">90.5%</div><div class="text-xs text-slate-500">"停止工作/状态丢失"类评论的负面占比（21条中19条负面），均分2.14★</div></div>
+      <div class="bg-slate-50 rounded-lg p-3"><div class="text-lg font-bold c-tick">3.44→3.08</div><div class="text-xs text-slate-500">历史均分 vs 近100条评论均分，口碑呈下滑趋势</div></div>
+      <div class="bg-slate-50 rounded-lg p-3"><div class="text-lg font-bold c-tick">12条</div><div class="text-xs text-slate-500">付费墙相关投诉，均分3.08★，标记"上升趋势"</div></div>
+    </div>
+  </section>
+
+  <!-- 林间聊愈室 评论摘录 -->
+  <section class="py-10 border-b border-slate-100">
+    <h2 class="text-xl font-bold text-slate-900 mb-1">林间聊愈室 · 真实评论摘录</h2>
+    <p class="text-xs text-slate-400 mb-5">来源：<a href="https://apps.apple.com/cn/app/id6453689112" target="_blank" class="underline">App Store 中国区"评分及评论"</a>（页面展示的全部 4 条评论）</p>
+    <div class="space-y-4">
+      <div class="quote text-sm text-slate-700">"能不能升级成用语音词结束对话，而不是手动点击……有时候话还没说完手机就黑屏了，然后就要解锁才能继续"
+        <span class="block text-xs text-slate-400 mt-1">琴酒Lynn · 2026-08-01 · 唯一含具体功能性意见的评论</span></div>
+      <div class="quote text-sm text-slate-700">把 AI 角色称为"知心朋友"，整体体验满意
+        <span class="block text-xs text-slate-400 mt-1">森森鹿的知心朋友-Melissa · 2023-11-11</span></div>
+      <div class="quote text-sm text-slate-700">"有时候会打的没有那么好"，但整体仍觉得回应到位
+        <span class="block text-xs text-slate-400 mt-1">xxdwyt · 2023-11-30</span></div>
+      <div class="quote text-sm text-slate-700">将 AI 比作多年来理解自己的朋友，纯正面评价
+        <span class="block text-xs text-slate-400 mt-1">爱睡觉的喵 · 2023-08-21</span></div>
+    </div>
+    <p class="text-xs text-amber-600 mt-4">⚠ App Store 页面仅展示 4 条评论（整体评分 4.9，3453 条评分），其中 3 条为纯情感正面评价，未出现"记错/人设崩坏/收费/广告"等预设槓点；唯一具体意见指向"结束对话方式"与"屏幕自动锁屏打断对话"的交互细节，样本极小，不做比例呈现。</p>
+  </section>
+
+  <!-- AI归因痛点分类 -->
+  <section class="py-10 border-b border-slate-100">
+    <h2 class="text-xl font-bold text-slate-900 mb-4">AI 归因：核心痛点分类</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="border border-slate-200 rounded-xl p-5 card-hover">
+        <div class="font-bold c-tick mb-2">TickTick（工具执行型）暴露的问题本质</div>
+        <ul class="text-sm text-slate-600 space-y-2 list-disc pl-4">
+          <li><b>可靠性/状态丢失</b>（最大槽点，占比90.5%负面）——纯执行工具一旦"动作失败"（同步丢失、按钮不响应），用户没有任何"陪伴感"兜底，直接产生弃用冲动</li>
+          <li><b>付费墙侵入性上升</b>——功能被切割进订阅，用户感觉"被工具绑架"而非"被工具服务"</li>
+          <li><b>性能下降/口碑下滑</b>——纯任务管理工具缺少情感联结，一旦体验变差，用户流失没有缓冲地带</li>
+        </ul>
+      </div>
+      <div class="border border-slate-200 rounded-xl p-5 card-hover">
+        <div class="font-bold c-lj mb-2">林间聊愈室（记忆陪伴型）暴露的问题本质</div>
+        <ul class="text-sm text-slate-600 space-y-2 list-disc pl-4">
+          <li><b>交互流程打断陪伴感</b>（唯一具体意见）——情绪陪伴场景下，手动点击结束对话 + 屏幕自动锁屏会打断用户倾诉节奏，用户体感是"被迫中断"而非"被理解"</li>
+          <li><b>可见评论样本极薄</b>——4 条评论中 3 条为纯情感好评，没有暴露"记错/人设崩坏"等陪伴型产品的典型风险，不能代表全部真实用户体验，只能作为单点信号</li>
+          <li><b>行业共性局限</b>（非林间聊愈室专属）：情绪陪伴类 AI 普遍依赖"重读上下文模拟记忆"，一旦交互细节处理不当（如本例的锁屏打断），反而比功能缺陷更快破坏"被陪伴"的情绪体验</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 对 Rowan 的启发 -->
+  <section class="py-10">
+    <h2 class="text-xl font-bold text-slate-900 mb-4">对 Rowan 的启发</h2>
+    <div class="space-y-4">
+      <div class="border border-amber-200 bg-amber-50 rounded-xl p-5">
+        <div class="font-bold text-amber-800">启发 1：动作层的可靠性是地基，不能被陪伴感掩盖</div>
+        <p class="text-sm text-amber-700 mt-1">TickTick 证明：当"动作失败"（同步丢失、按钮失灵）发生时，用户的容忍度极低，直接导致弃用。Rowan 评测体系里的"动作失败"类失败（本次30场景评测中出现4次）不能因为占比不是最高就被忽视——这类失败没有"情感缓冲"，一旦发生就是硬伤。</p>
+      </div>
+      <div class="border border-emerald-200 bg-emerald-50 rounded-xl p-5">
+        <div class="font-bold text-emerald-800">启发 2：交互时机比"记得准"更容易毁掉陪伴感</div>
+        <p class="text-sm text-emerald-700 mt-1">林间聊愈室唯一的具体差评不是"记错了"，而是"结束对话方式生硬 + 屏幕锁屏打断倾诉"——一个纯交互细节问题，却直接伤害了陪伴型产品最核心的"被理解感"。这与 Rowan 评测体系里"过度打扰/时机错"类失败高度同构：对陪伴型 Agent 而言，介入或打断的时机、方式，比内容本身是否"精准"更容易决定用户的留存意愿。</p>
+      </div>
+      <div class="border border-blue-200 bg-blue-50 rounded-xl p-5">
+        <div class="font-bold text-blue-800">启发 3：付费墙与订阅策略要克制</div>
+        <p class="text-sm text-blue-700 mt-1">TickTick 评论中"付费墙投诉"呈上升趋势，说明工具型产品过度订阅化会侵蚀用户信任。Rowan 当前阶段作为个人项目，暂不涉及商业化，但若未来考虑，应避免把核心"主动介入/复盘"能力锁进付费墙，这类功能正是 Rowan 的差异化价值所在。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 text-center text-xs text-slate-400 border-t border-slate-100">
+    数据检索与报告生成：2026-11-27 · 评论来源：tooltivity.com（TickTick）/ App Store 中国区"评分及评论"（林间聊愈室）公开页面 · 本报告为 Rowan 个人管理 Agent 产品调研素材，非商业发布物
+  </footer>
+
+</main>
+
+<script>
+  const tickCtx = document.getElementById('chartTick');
+  new Chart(tickCtx, {
+    type: 'bar',
+    data: {
+      labels: ['停止工作/状态丢失', '付费墙投诉', '加载慢/性能'],
+      datasets: [{
+        label: '提及次数（390条样本中聚类计数）',
+        data: [21, 12, 8],
+        backgroundColor: ['#2a78d6', '#5a9bdc', '#8ebce3']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+    }
+  });
+
+  const ljCtx = document.getElementById('chartLj');
+  new Chart(ljCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['纯情感正面评价', '含具体交互意见（锁屏打断对话）'],
+      datasets: [{
+        label: '评论构成（App Store 展示的全部4条，样本极小）',
+        data: [3, 1],
+        backgroundColor: ['#8edcbf', '#1baf7a']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+    }
+  });
+</script>
+
+</body>
+</html>
