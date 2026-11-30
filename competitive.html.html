@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!--
+  Rowan 竞品横评（2026-11-28）
+  对标：滴答清单 TickTick、Fabulous、Finch、豆包小豆
+  数据口径：官方页面优先；检索未命中的项标注"未核实"，不做推断。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rowan 竞品横评 | 个人管理 Agent</title>
+<meta name="description" content="以 Rowan「执行断裂时接住你」的定位为基准，横向对比滴答清单、Fabulous、Finch、豆包小豆四款产品。">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: linear-gradient(180deg, #fff5f8 0%, #ffffff 320px); }
+  .c-tt { color:#d4537e; } .bg-tt { background:#d4537e; }
+  .c-fb { color:#c4789a; } .bg-fb { background:#c4789a; }
+  .c-fn { color:#e89bb5; } .bg-fn { background:#e89bb5; }
+  .c-xd { color:#be123c; } .bg-xd { background:#be123c; }
+  .c-rw { color:#9d174d; } .bg-rw { background:#9d174d; }
+  table { border-collapse: collapse; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 12px; vertical-align: top; text-align: left; }
+  th { font-size: 13px; }
+  td { font-size: 13px; color: #334155; }
+  .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:999px; }
+  .t-yes { background:#fde7ef; color:#9d174d; }
+  .t-part { background:#fde7ef; color:#c4789a; }
+  .t-no { background:#f1f5f9; color:#64748b; }
+  .t-unk { background:#fff1f2; color:#be123c; }
+</style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+<header class="bg-gradient-to-b from-slate-50 to-white border-b border-slate-200">
+  <div class="max-w-6xl mx-auto px-6 py-14">
+    <div class="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-4">竞品横评 · 2026-11-28</div>
+    <h1 class="text-3xl md:text-4xl font-bold text-slate-900 leading-tight">Rowan 竞品横评</h1>
+    <p class="mt-4 text-base md:text-lg text-slate-600 max-w-3xl">以 Rowan「执行断裂时接住你」的定位为基准，对比四款相邻产品：谁在工具端、谁在陪伴端、谁在通用 Agent 端，以及中间地带到底空不空。</p>
+    <div class="mt-6 flex flex-wrap gap-2 text-sm">
+      <span class="px-3 py-1 rounded-full border" style="background:#fde7ef;color:#d4537e;border-color:#f8d0de;">滴答清单 TickTick</span>
+      <span class="px-3 py-1 rounded-full border" style="background:#fde7ef;color:#c4789a;border-color:#f8d0de;">Fabulous</span>
+      <span class="px-3 py-1 rounded-full border" style="background:#fde7ef;color:#e89bb5;border-color:#f8d0de;">Finch</span>
+      <span class="px-3 py-1 rounded-full border" style="background:#fff1f2;color:#be123c;border-color:#fecdd3;">豆包小豆</span>
+      <span class="px-3 py-1 rounded-full border" style="background:#fff1f2;color:#9d174d;border-color:#fecdd3;">基准：Rowan</span>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6">
+
+<section class="py-10 border-b border-slate-100">
+  <h2 class="text-xl font-bold mb-3">01 · 横评基准：Rowan 现在的真实状态</h2>
+  <p class="text-sm text-slate-600 leading-relaxed">基准取自《Rowan：主动式个人成长 Agent》现状记录（2026-11-28）。实验周 2026-11-28 至 12-04 正在进行，结果尚未回填，所以下面只用基线周（11-21 至 11-27）的实测数据，不把设计目标当成已实现的能力。</p>
+  <div class="mt-4 grid md:grid-cols-4 gap-3 text-center">
+    <div class="bg-slate-50 rounded-lg p-3"><div class="text-lg font-bold c-rw">0 / 7</div><div class="text-xs text-slate-500 mt-1">基线周有效推进日（当天至少一条承诺被启动或完成）</div></div>
+    <div class="bg-slate-50 rounded-lg p-3"><div class="text-lg font-bold c-rw">1 → 0</div><div class="text-xs text-slate-500 mt-1">承诺接下 1 件，启动 0 件：断点在"接下之后"</div></div>
+    <div class="bg-slate-50 rounded-lg p-3"><div class="text-lg font-bold c-rw">14 次 / 0 分钟</div><div class="text-xs text-slate-500 mt-1">走神 14 次，有效专注 0 分钟：开哨兵不等于开始</div></div>
+    <div class="bg-slate-50 rounded-lg p-3"><div class="text-lg font-bold c-rw">4 → 2</div><div class="text-xs text-slate-500 mt-1">主动开口 4 次，60 分钟内回复 2 次，30 分钟内 0 次</div></div>
+  </div>
+  <div class="mt-4 grid md:grid-cols-3 gap-4 text-sm">
+    <div class="border border-slate-200 rounded-xl p-4"><b>已落地的机制</b><p class="text-slate-600 mt-1">感知（聊天、待办、专注哨兵、饮食、训练、阅读、语言、朋友圈）→ 记忆（磁铁召回、退役/复活、周复盘）→ 决策（每天只推一件、按频率主动开口）→ 行动（消息、红屏拦截、承诺）→ 反馈留档。本地优先、单用户。</p></div>
+    <div class="border border-slate-200 rounded-xl p-4"><b>基线暴露的断点</b><p class="text-slate-600 mt-1">她能把事推到面前，用户也能接下，但接下后不启动。哨兵记录了 14 次走神却没有一次转化为专注。实验周只改一件事：接下之后立刻开始 15 分钟。</p></div>
+    <div class="border border-slate-200 rounded-xl p-4"><b>明确的边界</b><p class="text-slate-600 mt-1">不是通用 Agent：规划由规则决定，模型只负责理解、表达和复盘。哨兵只知道页面离开，读不到去了哪个网站，复盘里写"切屏去向：未记录"，不编。</p></div>
+  </div>
+</section>
+
+<section class="py-10 border-b border-slate-100">
+  <h2 class="text-xl font-bold mb-3">02 · 为什么是这四款</h2>
+  <div class="grid md:grid-cols-2 gap-4 text-sm">
+    <div class="border border-slate-200 rounded-xl p-4"><b class="c-tt">滴答清单 TickTick</b> · 工具执行型<p class="text-slate-600 mt-1">待办 + 习惯 + 番茄钟的成熟工具，作品集里已作为直接竞对。用来回答：纯工具走到头是什么样。</p></div>
+    <div class="border border-slate-200 rounded-xl p-4"><b class="c-fb">Fabulous</b> · 教练编排型<p class="text-slate-600 mt-1">行为科学背景的习惯教练，官方称已服务 3700 万用户，提供全天教练内容与真人教练预约。用来回答：把"教练"做成内容库够不够。</p></div>
+    <div class="border border-slate-200 rounded-xl p-4"><b class="c-fn">Finch</b> · 宠物陪伴型<p class="text-slate-600 mt-1">用照顾虚拟宠物驱动每日自我关怀，官方页标注综合 5.0、50 万+ 评分。用来回答：陪伴感能不能单独撑起执行。</p></div>
+    <div class="border border-slate-200 rounded-xl p-4"><b class="c-xd">豆包小豆</b> · 通用 AI 伙伴<p class="text-slate-600 mt-1">字节豆包旗下 AI 伙伴，2026-11-24 起邀请制公测。作品集定位页的另一极。用来回答：大厂通用 Agent 会不会顺手覆盖这个场景。</p></div>
+  </div>
+</section>
+
+<section class="py-10 border-b border-slate-100">
+  <h2 class="text-xl font-bold mb-1">03 · 全维度对比</h2>
+  <p class="text-xs text-slate-400 mb-4">维度按 Rowan 的闭环拆。标签含义：<span class="tag t-yes">有</span> 官方明确提供；<span class="tag t-part">部分</span> 有相近能力但不到位；<span class="tag t-no">无</span> 官方材料未见；<span class="tag t-unk">未核实</span> 公开信息不足，不下结论。</p>
+  <div class="overflow-x-auto">
+  <table class="w-full">
+    <thead><tr class="bg-slate-50">
+      <th class="w-36">维度</th><th>滴答清单</th><th>Fabulous</th><th>Finch</th><th>豆包小豆</th><th class="c-rw">Rowan</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="font-medium">任务执行闭环</td>
+        <td><span class="tag t-yes">有</span> 清单/看板/日历/番茄钟，完整</td>
+        <td><span class="tag t-part">部分</span> 早中晚例行与目标，非通用待办</td>
+        <td><span class="tag t-no">无</span> 不做任务管理</td>
+        <td><span class="tag t-unk">未核实</span></td>
+        <td>机制已落地：每天基于真实证据只推一件，承诺有"接下"状态。基线周提出 2 件、接下 1 件</td></tr>
+      <tr><td class="font-medium">习惯追踪</td>
+        <td><span class="tag t-yes">有</span> 免费 5 个，付费 299 个</td>
+        <td><span class="tag t-yes">有</span> 核心能力</td>
+        <td><span class="tag t-part">部分</span> 以自我关怀任务驱动</td>
+        <td><span class="tag t-unk">未核实</span></td>
+        <td>不做通用习惯打卡，只跟踪用户自定目标</td></tr>
+      <tr><td class="font-medium">状态感知</td>
+        <td><span class="tag t-no">无</span> 只在用户打开时工作</td>
+        <td><span class="tag t-no">无</span> 靠预设例行时间</td>
+        <td><span class="tag t-no">无</span></td>
+        <td><span class="tag t-unk">未核实</span></td>
+        <td>切屏哨兵已运行。基线周记录走神 14 次，但只知道"离开了"，不知道去了哪</td></tr>
+      <tr><td class="font-medium">主动介入时机</td>
+        <td><span class="tag t-part">部分</span> 多个提醒、持续响铃、每日回顾</td>
+        <td><span class="tag t-part">部分</span> 全天教练内容推送</td>
+        <td><span class="tag t-part">部分</span> 宠物状态驱动回访</td>
+        <td><span class="tag t-unk">未核实</span></td>
+        <td>主动开口与红屏拦截已实现。基线周主动开口 4 次、60 分钟内回复 2 次；红屏 0 次，回归率尚无数据</td></tr>
+      <tr><td class="font-medium">长期记忆与写回</td>
+        <td><span class="tag t-no">无</span> 统计数据不参与下次判断</td>
+        <td><span class="tag t-unk">未核实</span> 官方未说明个性化记忆</td>
+        <td><span class="tag t-unk">未核实</span></td>
+        <td><span class="tag t-part">部分</span> 定位含记忆，细节未公开</td>
+        <td>拒绝/卡住/逃避写回记忆，下次提议引用；可纠正、可标记过期</td></tr>
+      <tr><td class="font-medium">失败后的处理</td>
+        <td><span class="tag t-no">无</span> 未完成即未完成</td>
+        <td><span class="tag t-part">部分</span> 教练内容鼓励继续</td>
+        <td><span class="tag t-part">部分</span> 宠物机制降低负罪感</td>
+        <td><span class="tag t-unk">未核实</span></td>
+        <td>完成、卡住、放弃都留档，供下一轮复盘读取。基线周卡住 1 件，已留档</td></tr>
+      <tr><td class="font-medium">复盘</td>
+        <td><span class="tag t-part">部分</span> 任务/专注/习惯统计，靠用户自己看</td>
+        <td><span class="tag t-unk">未核实</span></td>
+        <td><span class="tag t-no">无</span></td>
+        <td><span class="tag t-unk">未核实</span></td>
+        <td>周复盘跨待办、拦截日志、情绪记忆归因，只提下周改 1 件事</td></tr>
+      <tr><td class="font-medium">情绪承接</td>
+        <td><span class="tag t-no">无</span></td>
+        <td><span class="tag t-part">部分</span> 教练话术与社群</td>
+        <td><span class="tag t-yes">有</span> 产品核心</td>
+        <td><span class="tag t-part">部分</span> AI 伙伴定位含陪伴</td>
+        <td>逃避时安抚 + 降级，但语气已验证会踩坑</td></tr>
+      <tr><td class="font-medium">隐私姿态</td>
+        <td><span class="tag t-part">部分</span> 云同步为主</td>
+        <td><span class="tag t-unk">未核实</span></td>
+        <td><span class="tag t-unk">未核实</span></td>
+        <td><span class="tag t-part">部分</span> 大厂云端</td>
+        <td>本地优先、单用户，无注册与云同步。依赖外部模型与网络，失败时降级</td></tr>
+      <tr><td class="font-medium">价格</td>
+        <td>免费可用；Premium US$49.99/年，AI、多日历、统计不限量在付费档</td>
+        <td>Premium 月付或年付，页面未公布金额，有试用</td>
+        <td>基础免费，Finch Plus 为付费档，金额未在官网首页公布</td>
+        <td><span class="tag t-unk">未核实</span> 公测期</td>
+        <td>个人项目，未商业化</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="py-10 border-b border-slate-100">
+  <h2 class="text-xl font-bold mb-4">04 · 四款各自的位置</h2>
+  <div class="space-y-4 text-sm">
+    <div class="border-l-4 pl-4" style="border-color:#d4537e;">
+      <b class="c-tt">滴答清单：执行层最完整，但失败没有去处。</b>
+      <p class="text-slate-600 mt-1">清单、日历、习惯、番茄钟、统计都有，免费版就能用（9 个清单、5 个习惯），付费档 US$49.99/年才开放 AI 与不限量统计（<a class="underline" href="https://ticktick.com/about/upgrade">官方升级页</a>）。它的提醒是"到点叫你"，不是"看你状态决定叫不叫"。未完成的任务不会影响下次怎么提醒你——这正是口碑报告里"停工即弃用、没有情感缓冲"的结构原因。</p>
+    </div>
+    <div class="border-l-4 pl-4" style="border-color:#c4789a;">
+      <b class="c-fb">Fabulous：教练是内容，不是判断。</b>
+      <p class="text-slate-600 mt-1">官方称已帮助 3700 万用户，提供约 2 分钟的全天教练内容、真人教练预约、早中晚例行（<a class="underline" href="https://www.thefabulous.co/">官网</a>）。它解决"不知道该怎么做"，但例行是预设的，不感知你今天是否疲惫、上次卡在哪一步。教练话术对所有人相同，做不到 Rowan 要的"理由里引用上次的失败"。</p>
+    </div>
+    <div class="border-l-4 pl-4" style="border-color:#e89bb5;">
+      <b class="c-fn">Finch：陪伴感最强，但不碰执行。</b>
+      <p class="text-slate-600 mt-1">官方页写 "Daily self-care is finally fun"，综合 5.0、50 万+ 评分（<a class="underline" href="https://finchcare.com/">官网</a>）。宠物机制把自我关怀变成照料关系，负罪感低，这是它留存的原因。但它不做任务判断、不做复盘归因，对"备考计划断了"这种问题没有抓手。它证明陪伴能留住人，也证明陪伴单独不够。</p>
+    </div>
+    <div class="border-l-4 pl-4" style="border-color:#be123c;">
+      <b class="c-xd">豆包小豆：能力上限最高，场景专注度最低。</b>
+      <p class="text-slate-600 mt-1">2026-11-24 起邀请制公测，公开资料极少，上表多数维度只能标"未核实"，此处不下能力结论。能确认的是它的定位是通用 AI 伙伴而非习惯闭环产品。通用产品的风险是什么都做一点：记忆有、提醒有，但没有"一次只给 1 条""失败必须写回"这种克制。Rowan 的防御点不在能力宽度，在场景深度。</p>
+    </div>
+  </div>
+</section>
+
+<section class="py-10 border-b border-slate-100">
+  <h2 class="text-xl font-bold mb-3">05 · 结论</h2>
+  <div class="rounded-xl p-5 text-sm" style="background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;">
+    <p>四款产品各自覆盖了 Rowan 闭环的一段：滴答清单覆盖执行与统计，Fabulous 覆盖教练内容，Finch 覆盖情绪承接，豆包小豆代表通用 Agent 的记忆与办事能力。<b>没有任何一款同时做到"感知偏离、只给一条判断、失败写回记忆、回访兑现承诺"。</b></p>
+    <p class="mt-2">但基线周的数据说明，Rowan 目前只填上了这个闭环的前半段：承诺提出 2 件、接下 1 件、启动 0 件，有效推进 0/7。哨兵能记录 14 次走神，却没有一次转化为专注。竞品的缺口证明方向没有被占住；Rowan 自己的数据证明"接得住"还没有发生。实验周（11-28 至 12-04）只验证一件事：接下之后立刻开始 15 分钟，能不能把启动从 0 变成非 0。结果要等 12-04 回填，本报告不预判。</p>
+  </div>
+  <div class="mt-4 grid md:grid-cols-3 gap-4 text-sm">
+    <div class="border border-slate-200 rounded-xl p-4"><b>该坚持的</b><p class="text-slate-600 mt-1">一次一条、失败写回、单机隐私。这三件事是四款竞品都没做或做不到的，改掉就失去差异。</p></div>
+    <div class="border border-slate-200 rounded-xl p-4"><b>该补的</b><p class="text-slate-600 mt-1">"接下到启动"这一步。基线周所有信号都断在这里：走神有记录、承诺有承接、推进为零。这比加任何新功能都优先，也是实验周唯一在测的变量。</p></div>
+    <div class="border border-slate-200 rounded-xl p-4"><b>不该追的</b><p class="text-slate-600 mt-1">不追滴答清单的功能广度（日历、协作、主题），不追 Fabulous 的内容库规模。个人项目在宽度上没有胜算。</p></div>
+  </div>
+</section>
+
+<section class="py-10">
+  <h2 class="text-xl font-bold mb-3">06 · 证据与局限</h2>
+  <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+    <li>滴答清单功能与价格来自 <a class="underline" href="https://ticktick.com/about/features">官方功能页</a> 与 <a class="underline" href="https://ticktick.com/about/upgrade">官方升级页</a>（页面标注 © 2026，价格为美元标价，中国区价格未在该页给出）。</li>
+    <li>Fabulous 的定位、3700 万用户、教练与例行功能来自 <a class="underline" href="https://www.thefabulous.co/">官网</a>；订阅金额页面未公布。</li>
+    <li>Finch 的定位、5.0 评分与 50 万+ 评分数来自 <a class="underline" href="https://finchcare.com/">官网</a>；付费档金额未公布。</li>
+    <li>豆包小豆仅确认 2026-11-24 邀请制公测这一事实（来自前期检索记录），功能细节多次检索未命中可靠来源，表中一律标"未核实"。</li>
+    <li>Rowan 一列全部来自《Rowan：主动式个人成长 Agent》现状记录（2026-11-28）：基线周为 11-21 至 11-27 的实测，实验周 11-28 至 12-04 尚在进行，结果未回填，故未引用任何实验周数字。记录为单用户自测，不是多用户样本。</li>
+    <li>"无"表示所查官方材料中未见，不排除产品实际具备但未在上述页面宣传。</li>
+  </ul>
+</section>
+
+</main>
+<footer class="border-t border-slate-100 py-8 text-center text-xs text-slate-400">Rowan 竞品横评 · 数据检索 2026-11-28 · 来源均为上述公开页面 · 未核实项已显式标注</footer>
+</body>
+</html>
